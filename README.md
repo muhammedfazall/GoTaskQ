@@ -45,29 +45,29 @@ GoTaskQ is a self-hosted task queue and job scheduler inspired by systems like S
 
 ```
 ┌─────────────┐     POST /jobs      ┌──────────────────┐
-│   Client    │ ──────────────────► │   REST API (Fiber)  │
+│   Client    │ ──────────────────► │   REST API(Fiber)│
 └─────────────┘                     └────────┬─────────┘
                                              │ enqueue
                                     ┌────────▼─────────┐
-                                    │   Redis Broker    │
-                                    │  (Priority Queue) │
+                                    │   Redis Broker   │
+                                    │ (Priority Queue)│
                                     └────────┬─────────┘
                                              │ BRPOP
                               ┌──────────────▼──────────────┐
-                              │         Worker Pool          │
+                              │         Worker Pool         │
                               │  ┌────┐ ┌────┐ ┌────┐       │
                               │  │ W1 │ │ W2 │ │ W3 │  ...  │
                               │  └──┬─┘ └──┬─┘ └──┬─┘       │
                               └─────┼──────┼──────┼─────────┘
                                     │      │      │
                               ┌─────▼──────▼──────▼─────────┐
-                              │        PostgreSQL             │
-                              │   (job state + history)       │
+                              │        PostgreSQL           │
+                              │   (job state + history      │
                               └─────────────────────────────┘
                                              │
                               ┌──────────────▼──────────────┐
-                              │   Prometheus + Grafana        │
-                              │     (metrics + alerts)        │
+                              │   Prometheus + Grafana      │
+                              │     (metrics + alerts)      │
                               └─────────────────────────────┘
 ```
 
