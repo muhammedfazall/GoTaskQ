@@ -8,9 +8,6 @@
 [![CI](https://github.com/yourusername/gotaskq/actions/workflows/ci.yml/badge.svg)](https://github.com/yourusername/gotaskq/actions)
 [![Coverage](https://codecov.io/gh/yourusername/gotaskq/branch/main/graph/badge.svg)](https://codecov.io/gh/yourusername/gotaskq)
 
-**🔗 Live Demo:** `https://gotaskq.fly.dev`  
-**📺 Demo Video:** [Watch on Loom](https://loom.com/yourlink)  
-**📖 API Docs:** `https://gotaskq.fly.dev/swagger`
 
 ---
 
@@ -354,10 +351,13 @@ docker run -p 8080:8080 \
 
 ---
 
-## License
+<!-- ## License
 
 MIT — see [LICENSE](./LICENSE)
 
----
+--- -->
+  <!-- **🔗 Live Demo:** `https://gotaskq.fly.dev`  
+  **📺 Demo Video:** [Watch on Loom](https://loom.com/yourlink)  
+  **📖 API Docs:** `https://gotaskq.fly.dev/swagger` -->
 
 *Built by Fazal as a portfolio project demonstrating Go concurrency, distributed systems, and production backend engineering.*

@@ -2,16 +2,40 @@ package main
 
 import (
 	"log"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/muhammedfazall/GoTaskQ/internal/api"
+	"github.com/muhammedfazall/GoTaskQ/internal/db"
+	"github.com/muhammedfazall/GoTaskQ/internal/job"
 )
 
 func main() {
+	cfg := db.Config{
+        Host:     "127.0.0.1",
+        Port:     "5433",
+        User:     "gotaskq",
+        Password: "gotaskq",
+        DBName:   "gotaskq",
+    }
+    database, err := db.Connect(cfg)
+	if err != nil {
+		log.Fatal("failed to connect to database:", err)
+	}
+	defer database.Close()
+
+	log.Println("connected to database")
+
+	repo := job.NewRepository(database)
+	handler := api.NewHandler(repo)
+
 	app := fiber.New()
 
-	app.Get("/health", func (c *fiber.Ctx) error {
-		return c.JSON(fiber.Map{"status":"ok"})
+	app.Get("/health", func(c *fiber.Ctx) error {
+		return c.JSON(fiber.Map{"status": "ok","time":time.Now()})
 	})
+
+	api.RegisterRoutes(app,handler)
 
 	log.Fatal(app.Listen(":8080"))
 }
