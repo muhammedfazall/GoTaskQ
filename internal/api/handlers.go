@@ -5,15 +5,17 @@ import (
 	"time"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/muhammedfazall/GoTaskQ/internal/broker"
 	"github.com/muhammedfazall/GoTaskQ/internal/job"
 )
 
 type Handler struct {
 	repo *job.Repository
+	broker *broker.Broker
 }
 
-func NewHandler(repo *job.Repository) *Handler {
-	return &Handler{repo: repo}
+func NewHandler(repo *job.Repository, b *broker.Broker) *Handler {
+	return &Handler{repo: repo, broker: b}
 }
 
 type EnqueueRequest struct {
@@ -59,6 +61,17 @@ func (h *Handler) EnqueueJob(c *fiber.Ctx) error {
 	if err := h.repo.Create(c.Context(), j); err != nil{
 		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
 			"error": "failed to enqueue job",
+		})
+	}
+
+	// Push to Redis queue
+	if err := h.broker.Push(c.Context(), broker.JobMessage{
+		ID:       j.ID,
+		Type:     j.Type,
+		Priority: j.Priority,
+	}); err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+			"error": "failed to push job to queue",
 		})
 	}
 
